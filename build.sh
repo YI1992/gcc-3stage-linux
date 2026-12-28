@@ -158,6 +158,10 @@ fi
 # ---------------------------------------------------------------------------
 GCC_BUILD_DIR="${BUILD}/gcc"
 
+# 清理残留的 stage 目录，避免 stage1-start 冲突
+# （上一次构建中断或缓存恢复后可能留下不完整的 stage 目录）
+rm -rf "${GCC_BUILD_DIR}"/stage[123]-*
+
 # ---- configure（显式三元组，不传 --disable-bootstrap）----
 pushd_build "${GCC_BUILD_DIR}"
 run_logged "${LOG_DIR}/gcc-configure.log" \
